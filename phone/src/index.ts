@@ -153,7 +153,7 @@ export function parsePhone(input: string, opts: ParseOptions = {}): PhoneResult 
   if (rule.leading && !rule.leading.test(national)) return { valid: false, reason: "leading-digits", country: c.alpha2, callingCode, national };
 
   const type: PhoneType = rule.mobile ? (rule.mobile.test(national) ? "mobile" : "fixed-or-mobile") : "unknown";
-  const grouped = group(national, rule.groups);
+  const grouped = group(national, type !== "mobile" && rule.fixedGroups ? rule.fixedGroups : rule.groups);
   const trunk = rule.trunk && c.alpha2 !== "US" && c.alpha2 !== "CA" && callingCode !== "1" ? rule.trunk : "";
   const result: ParsedPhone = {
     valid: true, country: c.alpha2, callingCode, national,

@@ -15,6 +15,8 @@ export interface Rule {
   mobile?: RegExp;
   /** How to group the national number for display, e.g. [3, 3, 4]. */
   groups?: number[];
+  /** Grouping for numbers that are not mobile, when it differs from `groups` (e.g. AU landlines 2 9374 4000). */
+  fixedGroups?: number[];
   /** Digits that may follow the country code for numbers in this country (shared codes, e.g. NANP area codes). */
   leading?: RegExp;
 }
@@ -84,7 +86,7 @@ export const RULES: Record<string, Rule> = {
   CO: { lengths: [10], mobile: /^3/, groups: [3, 3, 4] },
   PE: { lengths: [9], mobile: /^9/, groups: [3, 3, 3] },
   // Oceania
-  AU: { lengths: [9], trunk: "0", mobile: /^4/, groups: [3, 3, 3] },
+  AU: { lengths: [9], trunk: "0", mobile: /^4/, groups: [3, 3, 3], fixedGroups: [1, 4, 4] },
   NZ: { lengths: [8, 9, 10], trunk: "0", mobile: /^2/, groups: [2, 3, 4] },
   // Africa
   ZA: { lengths: [9], trunk: "0", mobile: /^[67]|^8[1-4]/, groups: [2, 3, 4] },

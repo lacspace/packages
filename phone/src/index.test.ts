@@ -17,6 +17,8 @@ describe("parsePhone", () => {
     expect(parsePhone("030 18400-0", { defaultCountry: "DE" })).toMatchObject({ e164: "+4930184000" });
     expect(parsePhone("01 42 92 81 00", { defaultCountry: "FR" })).toMatchObject({ e164: "+33142928100", international: "+33 1 42 92 81 00", type: "fixed-or-mobile" });
     expect(parsePhone("0412 345 678", { defaultCountry: "AU" })).toMatchObject({ e164: "+61412345678", type: "mobile" });
+    expect(parsePhone("0412 345 678", { defaultCountry: "AU" })).toMatchObject({ international: "+61 412 345 678", nationalFormat: "0412 345 678" });
+    expect(parsePhone("(02) 9374 4000", { defaultCountry: "AU" })).toMatchObject({ e164: "+61293744000", international: "+61 2 9374 4000", nationalFormat: "02 9374 4000", type: "fixed-or-mobile" });
     expect(parsePhone("9801234567", { defaultCountry: "NP" })).toMatchObject({ e164: "+9779801234567" });
     expect(parsePhone("8 912 345 67 89", { defaultCountry: "RU" })).toMatchObject({ e164: "+79123456789", country: "RU" });
     expect(parsePhone("9801234567")).toMatchObject({ valid: false, reason: "no-country" });
