@@ -1,6 +1,6 @@
 {
   "name": "@lacspace/rag",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "The zero-dependency glue for a Retrieval-Augmented Generation pipeline — index documents and retrieve + assemble prompt context by composing an injected embedder, vector store and splitter. Keyless, isomorphic and fully typed.",
   "type": "module",
   "main": "./dist/index.cjs",

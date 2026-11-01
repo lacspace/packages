@@ -25,12 +25,12 @@ npm install @lacspace/rag
 import { createRag } from "@lacspace/rag";
 
 // Bring your own embedder + store (here: the Lacspace siblings).
-import { openai } from "@lacspace/embeddings"; // any (texts) => Promise<number[][]>
-import { MemoryStore } from "@lacspace/vector"; // any { upsert, query }
+import { createEmbedder } from "@lacspace/embeddings"; // any (texts) => Promise<number[][]>
+import { createVectorStore } from "@lacspace/vector"; // any { upsert, query }
 
 const rag = createRag({
-  embed: openai({ apiKey: process.env.OPENAI_API_KEY }),
-  store: new MemoryStore(),
+  embed: createEmbedder({ provider: "openai", apiKey: process.env.OPENAI_API_KEY }), // or { provider: "ollama", model: "nomic-embed-text" }, free and local
+  store: createVectorStore({ metric: "cosine" }),
 });
 
 // 1. Index — split → embed → upsert
