@@ -1,4 +1,4 @@
-export type ProviderKey = "hostinger" | "titan" | "godaddy" | "gmail" | "outlook" | "zoho" | "yahoo" | "icloud";
+export type ProviderKey = "hostinger" | "titan" | "godaddy" | "gmail" | "outlook" | "zoho" | "yahoo" | "icloud" | "freemail";
 
 export interface ServerSettings {
   host: string;
@@ -45,6 +45,7 @@ export const PRESETS: Readonly<Record<ProviderKey, ProviderPreset>> = Object.fre
   zoho: preset({ key: "zoho", name: "Zoho Mail", imap: { host: "imap.zoho.com", port: 993, secure: true }, smtp: { host: "smtp.zoho.com", port: 465, secure: true }, limits: UNKNOWN }),
   yahoo: preset({ key: "yahoo", name: "Yahoo Mail", imap: { host: "imap.mail.yahoo.com", port: 993, secure: true }, smtp: { host: "smtp.mail.yahoo.com", port: 465, secure: true }, limits: UNKNOWN, note: "Requires an app password." }),
   icloud: preset({ key: "icloud", name: "iCloud Mail", imap: { host: "imap.mail.me.com", port: 993, secure: true }, smtp: { host: "smtp.mail.me.com", port: 587, secure: false }, limits: UNKNOWN, note: "Requires an app-specific password." }),
+  freemail: preset({ key: "freemail", name: "Free Custom Domain Email", imap: { host: "mail.freecustomdomain.email", port: 993, secure: true }, smtp: { host: "mail.freecustomdomain.email", port: 465, secure: true }, limits: UNKNOWN }),
 });
 
 /** Every provider key, in preset order. */

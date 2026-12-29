@@ -13,8 +13,8 @@ import {
 } from "./index";
 
 describe("PRESETS", () => {
-  it("covers the eight providers", () => {
-    expect([...PROVIDER_KEYS].sort()).toEqual(["gmail", "godaddy", "hostinger", "icloud", "outlook", "titan", "yahoo", "zoho"]);
+  it("covers the supported providers", () => {
+    expect([...PROVIDER_KEYS].sort()).toEqual(["freemail", "gmail", "godaddy", "hostinger", "icloud", "outlook", "titan", "yahoo", "zoho"]);
   });
   it("uses the well-known hosts and ports", () => {
     const hp = (k: keyof typeof PRESETS) => [PRESETS[k].imap.host, PRESETS[k].imap.port, PRESETS[k].smtp.host, PRESETS[k].smtp.port];
@@ -67,11 +67,13 @@ describe("providerFromMx", () => {
     ["mx.zoho.com.au", "zoho"],
     ["mta5.am0.yahoodns.net", "yahoo"],
     ["mx01.mail.icloud.com", "icloud"],
+    ["MAIL.FREECUSTOMDOMAIN.EMAIL.", "freemail"],
   ])("%s → %s", (host, key) => expect(providerFromMx([host])).toBe(key));
   it("handles a trailing dot and upper case", () => expect(providerFromMx(["ASPMX.L.GOOGLE.COM."])).toBe("gmail"));
   it("does not match lookalike domains", () => {
     expect(providerFromMxHost("mx.evilhostinger.com")).toBeNull();
     expect(providerFromMxHost("google.com.evil.net")).toBeNull();
+    expect(providerFromMxHost("mail.freecustomdomain.email.example.net")).toBeNull();
   });
   it("first recognised host wins", () => expect(providerFromMx(["mx.unknown.net", "mx1.titan.email", "aspmx.l.google.com"])).toBe("titan"));
   it("unknown or empty gives null", () => {
@@ -105,6 +107,18 @@ describe("domains", () => {
 });
 
 describe("serverCandidates", () => {
+  it("uses the shared Freemail host for a custom domain with the Freemail MX", () => {
+    const email = "hello@example.com";
+    const host = "mail.freecustomdomain.email";
+    const candidates = serverCandidates(email, [{ exchange: host, priority: 10 }]);
+    expect(candidates).toHaveLength(1);
+    expect(candidates[0]).toMatchObject({
+      provider: "freemail",
+      reason: "mx",
+      imap: { host, port: 993, secure: true, user: email },
+      smtp: { host, port: 465, secure: true, user: email },
+    });
+  });
   it("returns the MX provider with the user filled in", () => {
     const c = serverCandidates("me@acme.com", ["aspmx.l.google.com"]);
     expect(c).toHaveLength(1);

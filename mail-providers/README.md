@@ -1,6 +1,6 @@
 # @lacspace/mail-providers
 
-Helps an app connect a mailbox with just an address and a password. It works out the mail provider from a domain's MX records, and gives you an ordered list of IMAP/SMTP server settings to try. It covers Hostinger, Titan, GoDaddy, Google Workspace / Gmail, Microsoft 365 / Outlook, Zoho, Yahoo and iCloud, plus generic `imap.` / `smtp.` / `mail.<domain>` guesses for everything else.
+Helps an app connect a mailbox with just an address and a password. It works out the mail provider from a domain's MX records, and gives you an ordered list of IMAP/SMTP server settings to try. It covers Hostinger, Titan, GoDaddy, Google Workspace / Gmail, Microsoft 365 / Outlook, Zoho, Yahoo, iCloud and Free Custom Domain Email, plus generic `imap.` / `smtp.` / `mail.<domain>` guesses for everything else.
 
 It makes no network calls. You do the MX lookup (one line in Node, shown below) and pass the hosts in. It has no dependencies and runs anywhere: Node 18+, Deno, Bun, workers and browsers.
 
@@ -37,6 +37,7 @@ Try each candidate in order (log in over IMAP, then SMTP) and keep the first tha
 | `zoho` | imap.zoho.com:993 TLS | smtp.zoho.com:465 TLS | |
 | `yahoo` | imap.mail.yahoo.com:993 TLS | smtp.mail.yahoo.com:465 TLS | Requires an app password |
 | `icloud` | imap.mail.me.com:993 TLS | smtp.mail.me.com:587 STARTTLS | Requires an app-specific password |
+| `freemail` | mail.freecustomdomain.email:993 TLS | mail.freecustomdomain.email:465 TLS | [Free Custom Domain Email](https://freecustomdomain.email/). Uses the full mailbox address. |
 
 `secure: true` means TLS from the first byte (ports 993 and 465). `secure: false` means connect in plain text and upgrade with STARTTLS (port 587). This is the same meaning Nodemailer and most IMAP clients use. Don't send a password on a `secure: false` connection unless STARTTLS succeeded.
 
