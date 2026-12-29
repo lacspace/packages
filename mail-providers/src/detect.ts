@@ -14,6 +14,7 @@ export const MX_HINTS: ReadonlyArray<readonly [RegExp, ProviderKey]> = Object.fr
   [/(^|\.)zoho\.[a-z]{2,3}(\.[a-z]{2})?$/, "zoho"],
   [/(^|\.)yahoodns\.net$/, "yahoo"],
   [/(^|\.)(icloud|apple)\.com$/, "icloud"],
+  [/^mail\.freecustomdomain\.email$/, "freemail"],
 ] as Array<readonly [RegExp, ProviderKey]>);
 
 /** Consumer mail domains whose provider is known without an MX lookup. */
